@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/main.css">
+    <title>StockSense — 智慧選股顧問</title>
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>StockSense</h1>
+            <p>智慧選股顧問</p>
+        </header>
+        <main>
+            <section id="search-section">
+                <input type="text" id="search-input" placeholder="輸入公司名稱或股票代碼...">
+                <button id="search-button">查詢</button>
+            </section>
+            <section id="results-section">
+                <div id="company-card-container"></div>
+                <div id="chart-container">
+                    <canvas id="revenue-chart"></canvas>
+                </div>
+                <div id="analysis-container">
+                    <!-- AI 分析內容將會插入到這裡 -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="scripts/api.js"></script>
+    <script src="scripts/ui.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>

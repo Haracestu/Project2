@@ -1,93 +1,120 @@
-# 功能規格書：[功能名稱]
+# Feature Specification: [FEATURE NAME]
 
-**功能分支 (Feature Branch)**: `[###-feature-name]`
-**建立日期 (Created)**: [DATE]
-**狀態 (Status)**: 草稿 (Draft)
-**輸入 (Input)**: 使用者描述: "$ARGUMENTS"
+**Feature Branch**: `[###-feature-name]`  
+**Created**: [DATE]  
+**Status**: Draft  
+**Input**: User description: "$ARGUMENTS"
 
-## 使用者場景與測試 (User Scenarios & Testing) *(強制)*
+## User Scenarios & Testing *(mandatory)*
 
 <!--
-  重要：使用者故事應按重要性排序。每個故事都必須是「可獨立測試」的，
-  這意味著即使只完成一個故事，也應該能交付一個有價值的最小可行性產品 (MVP)。
+  IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.
+  Each user story/journey must be INDEPENDENTLY TESTABLE - meaning if you implement just ONE of them,
+  you should still have a viable MVP (Minimum Viable Product) that delivers value.
   
-  為每個故事分配優先級 (P1, P2, P3)，P1 為最關鍵。
+  Per Project2 Constitution v1.1.0 (TDD principle):
+  - Tests MUST be written FIRST before implementation
+  - Each story test should start in FAILING state
+  - Tests are the specification contract for implementation
+  
+  Assign priorities (P1, P2, P3, etc.) to each story, where P1 is the most critical.
+  Think of each story as a standalone slice of functionality that can be:
+  - Developed independently
+  - Tested independently (automated tests written before implementation)
+  - Deployed independently
+  - Demonstrated to users independently
 -->
 
-### 使用者故事 1 - [簡要標題] (優先級: P1)
+### User Story 1 - [Brief Title] (Priority: P1)
 
-[用簡單的語言描述這個使用者旅程]
+[Describe this user journey in plain language]
 
-**優先級原因**: [解釋此功能的價值以及為何是這個優先級]
+**Why this priority**: [Explain the value and why it has this priority level]
 
-**獨立測試**: [描述如何獨立測試此功能，例如："可以透過 [特定操作] 進行完整測試，並交付 [特定價值]"]
+**Independent Test**: [Describe how this can be tested independently - e.g., "Can be fully tested by [specific action] and delivers [specific value]"]
 
-**驗收場景 (Acceptance Scenarios)**:
+**Acceptance Scenarios**:
 
-1.  **假設 (Given)** [初始狀態], **當 (When)** [執行某個動作], **那麼 (Then)** [預期結果]
-2.  **假設 (Given)** [初始狀態], **當 (When)** [執行某個動作], **那麼 (Then)** [預期結果]
+1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+2. **Given** [initial state], **When** [action], **Then** [expected outcome]
 
 ---
 
-### 使用者故事 2 - [簡要標題] (優先級: P2)
+### User Story 2 - [Brief Title] (Priority: P2)
 
-[用簡單的語言描述這個使用者旅程]
+[Describe this user journey in plain language]
 
-**優先級原因**: [解釋此功能的價值以及為何是這個優先級]
+**Why this priority**: [Explain the value and why it has this priority level]
 
-**獨立測試**: [描述如何獨立測試此功能]
+**Independent Test**: [Describe how this can be tested independently]
 
-**驗收場景 (Acceptance Scenarios)**:
+**Acceptance Scenarios**:
 
-1.  **假設 (Given)** [初始狀態], **當 (When)** [執行某個動作], **那麼 (Then)** [預期結果]
+1. **Given** [initial state], **When** [action], **Then** [expected outcome]
 
 ---
 
-[視需要增加更多使用者故事，並為每個故事分配優先級]
+### User Story 3 - [Brief Title] (Priority: P3)
 
-### 邊界情況 (Edge Cases)
+[Describe this user journey in plain language]
 
-<!--
-  待辦事項：填寫此區塊的具體邊界案例。
--->
+**Why this priority**: [Explain the value and why it has this priority level]
 
-- 當 [發生某個邊界條件] 時會發生什麼？
-- 系統如何處理 [某個錯誤場景]？
+**Independent Test**: [Describe how this can be tested independently]
 
-## 需求 (Requirements) *(強制)*
+**Acceptance Scenarios**:
 
-<!--
-  待辦事項：填寫此區塊的功能性需求。
--->
+1. **Given** [initial state], **When** [action], **Then** [expected outcome]
 
-### 功能性需求 (Functional Requirements)
+---
 
-- **FR-001**: 系統必須 [具體能力，例如："允許使用者搜尋文章"]
-- **FR-002**: 系統必須 [具體能力，例如："驗證電子郵件格式"]
-- **FR-003**: 使用者必須能夠 [關鍵互動，例如："清除輸入的內容"]
-- **FR-004**: 系統必須 [資料需求，例如："在瀏覽器中保存使用者偏好設定"]
-- **FR-005**: 系統必須 [行為，例如："在使用者操作錯誤時提供清晰的回饋"]
+[Add more user stories as needed, each with an assigned priority]
 
-*標記不明確需求的範例:*
-
-- **FR-006**: 系統必須透過 [待釐清：未指定驗證方式] 驗證使用者
-- **FR-007**: 系統必須保留使用者資料 [待釐清：未指定保留期限]
-
-### 關鍵實體 (Key Entities) *(若功能涉及複雜的客戶端資料則填寫)*
-
-- **[實體 1]**: [它代表什麼，關鍵屬性]
-- **[實體 2]**: [它代表什麼，與其他實體的關係]
-
-## 成功標準 (Success Criteria) *(強制)*
+### Edge Cases
 
 <!--
-  待辦事項：定義可衡量的成功標準。
-  這些標準必須與技術無關且可衡量。
+  ACTION REQUIRED: The content in this section represents placeholders.
+  Fill them out with the right edge cases.
 -->
 
-### 可衡量的成果 (Measurable Outcomes)
+- What happens when [boundary condition]?
+- How does system handle [error scenario]?
 
-- **SC-001**: [可衡量指標，例如："使用者可以在 5 秒內完成主要操作"]
-- **SC-002**: [可衡量指標，例如："頁面在行動裝置上的 Google PageSpeed Insights 分數達到 90 分以上"]
-- **SC-003**: [使用者滿意度指標，例如："95% 的使用者在第一次嘗試時能成功完成主要任務"]
-- **SC-004**: [商業指標，例如："使相關問題的客服諮詢量減少 50%"]
+## Requirements *(mandatory)*
+
+<!--
+  ACTION REQUIRED: The content in this section represents placeholders.
+  Fill them out with the right functional requirements.
+-->
+
+### Functional Requirements
+
+- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
+- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
+- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
+- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
+- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+
+*Example of marking unclear requirements:*
+
+- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
+- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+
+### Key Entities *(include if feature involves data)*
+
+- **[Entity 1]**: [What it represents, key attributes without implementation]
+- **[Entity 2]**: [What it represents, relationships to other entities]
+
+## Success Criteria *(mandatory)*
+
+<!--
+  ACTION REQUIRED: Define measurable success criteria.
+  These must be technology-agnostic and measurable.
+-->
+
+### Measurable Outcomes
+
+- **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
+- **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
+- **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
+- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]

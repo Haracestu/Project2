@@ -1,72 +1,110 @@
-# 實作計畫：[FEATURE]
+# Implementation Plan: [FEATURE]
 
-**分支 (Branch)**: `[###-feature-name]` | **日期 (Date)**: [DATE] | **規格 (Spec)**: [link]
-**輸入 (Input)**: 功能規格書 `/specs/[###-feature-name]/spec.md`
+**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
+**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
 
-**注意**: 此模板由 `/speckit.plan` 命令填寫。執行流程請參閱 `.specify/templates/commands/plan.md`。
+**Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/plan-template.md` for the execution workflow.
 
-## 總結 (Summary)
+## Summary
 
-[摘錄自功能規格書：主要需求 + 技術研究方法]
+[Extract from feature spec: primary requirement + technical approach from research]
 
-## 技術背景 (Technical Context)
+## Technical Context
 
 <!--
-  待辦事項：根據專案的具體情況更新此區塊的技術細節。
+  ACTION REQUIRED: Replace the content in this section with the technical details
+  for the project. The structure here is presented in advisory capacity to guide
+  the iteration process.
 -->
 
-**語言/版本 (Language/Version)**: `HTML5, CSS3, JavaScript (ES6+)`
-**主要依賴 (Primary Dependencies)**: `無，或待定`
-**儲存 (Storage)**: `不適用 (N/A) 或 LocalStorage`
-**測試 (Testing)**: `待定 (TBD)`
-**目標平台 (Target Platform)**: `Web (GitHub Pages)`
-**專案類型 (Project Type)**: `靜態網站 (Static Website)`
+**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
+**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
+**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
+**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
+**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
+**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
+**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
+**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
 
-## 憲法檢查 (Constitution Check)
+## Constitution Check
 
-*閘門：必須在階段 0 研究之前通過。在階段 1 設計後重新檢查。*
+*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-- [ ] **語言一致性**: 所有產出（程式碼、文件、溝通）是否均為繁體中文？
-- [ ] **架構合規性**: 實作是否保持為純前端靜態網站，無後端邏輯？
-- [ ] **設計簡潔性**: 是否遵循 YAGNI 和 KISS 原則，避免了不必要的複雜性？
+Per Project2 Constitution v1.1.0:
+- ✅ **語言與溝通**: All documentation and code comments in Traditional Chinese
+- ✅ **技術架構**: Pure front-end static website with no backend server logic, deployable to GitHub Pages
+- ✅ **設計哲學**: YAGNI and KISS principles apply; features must justify necessity before implementation
+- ✅ **測試驅動開發**: TDD mandatory - tests written first (should fail), then implementation, then refactoring
+- ✅ **Git 版本控制**: All changes tracked via Git with Conventional Commits in Traditional Chinese
+- ✅ **任務追蹤**: tasks.md checkboxes must be marked as complete (☑️) upon task completion
 
-## 專案結構 (Project Structure)
+## Project Structure
 
-### 文件結構 (Documentation)
+### Documentation (this feature)
 
 ```text
 specs/[###-feature]/
-├── plan.md              # 本檔案 (/speckit.plan 命令產出)
-├── research.md          # 階段 0 產出 (/speckit.plan 命令)
-├── data-model.md        # 階段 1 產出 (/speckit.plan 命令)
-├── quickstart.md        # 階段 1 產出 (/speckit.plan 命令)
-├── contracts/           # 階段 1 產出 (/speckit.plan 命令)
-└── tasks.md             # 階段 2 產出 (/speckit.tasks 命令 - 非 /speckit.plan 建立)
+├── plan.md              # This file (/speckit.plan command output)
+├── research.md          # Phase 0 output (/speckit.plan command)
+├── data-model.md        # Phase 1 output (/speckit.plan command)
+├── quickstart.md        # Phase 1 output (/speckit.plan command)
+├── contracts/           # Phase 1 output (/speckit.plan command)
+└── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
 ```
 
-### 原始碼結構 (Source Code)
+### Source Code (repository root)
 <!--
-  待辦事項：用此功能的具體檔案結構取代下面的佔位符。
+  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
+  for this feature. Delete unused options and expand the chosen structure with
+  real paths (e.g., apps/admin, packages/something). The delivered plan must
+  not include Option labels.
 -->
 
 ```text
-# 靜態網站結構
-/
-├── index.html
-├── styles/
-│   └── main.css
-├── scripts/
-│   └── main.js
-└── assets/
-    └── images/
+# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+src/
+├── models/
+├── services/
+├── cli/
+└── lib/
+
+tests/
+├── contract/
+├── integration/
+└── unit/
+
+# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
+backend/
+├── src/
+│   ├── models/
+│   ├── services/
+│   └── api/
+└── tests/
+
+frontend/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   └── services/
+└── tests/
+
+# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
+api/
+└── [same as backend above]
+
+ios/ or android/
+└── [platform-specific structure: feature modules, UI flows, platform tests]
 ```
 
-**結構決策**: [記錄選擇的結構，並參考上面捕獲的真實目錄]
+**Structure Decision**: [Document the selected structure and reference the real
+directories captured above]
 
-## 複雜度追蹤 (Complexity Tracking)
+## Complexity Tracking
 
-> **僅當「憲法檢查」有違規且必須說明理由時填寫**
+> **Fill ONLY if Constitution Check has violations that must be justified**
 
-| 違規項目 | 為何需要 | 被拒絕的更簡單方案及其原因 |
+| Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| [例如：引入 React 框架] | [說明當前需求的必要性] | [說明為何原生 JS 無法滿足需求] |
+| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
+| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |

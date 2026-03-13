@@ -1,0 +1,24 @@
+{
+  "name": "stocksense",
+  "version": "1.0.0",
+  "description": "智慧選股顧問 - 幫助股票初學者理解上市公司的基本面資訊與投資風險",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "keywords": [
+    "stock",
+    "investment",
+    "advisor",
+    "taiwan"
+  ],
+  "author": "StockSense Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@babel/preset-env": "^7.29.0",
+    "babel-jest": "^29.7.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}

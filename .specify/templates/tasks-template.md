@@ -1,6 +1,6 @@
 ---
 
-description: "Task list template for feature implementation per Project2 Constitution v1.1.0"
+description: "Task list template for feature implementation per Project2 Constitution v1.2.0"
 ---
 
 # Tasks: [FEATURE NAME]
@@ -14,7 +14,7 @@ description: "Task list template for feature implementation per Project2 Constit
 3. Refactor for clarity and performance
 4. Mark task complete (☑️) when all tests pass
 
-**Tests**: Tests are MANDATORY for all feature implementation tasks per Constitution v1.1.0 (TDD principle).
+**Tests**: Tests are MANDATORY for all feature implementation tasks per Constitution v1.2.0 (TDD principle).
 
 **Progress Tracking**: Mark task complete (☑️ or ☑ using checkbox) only when:
 - Test written and currently failing (for test tasks)

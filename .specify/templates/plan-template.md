@@ -31,7 +31,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-Per Project2 Constitution v1.1.0:
+Per Project2 Constitution v1.2.0:
 - ✅ **語言與溝通**: All documentation and code comments in Traditional Chinese
 - ✅ **技術架構**: Pure front-end static website with no backend server logic, deployable to GitHub Pages
 - ✅ **設計哲學**: YAGNI and KISS principles apply; features must justify necessity before implementation

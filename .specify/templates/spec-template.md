@@ -12,7 +12,7 @@
   Each user story/journey must be INDEPENDENTLY TESTABLE - meaning if you implement just ONE of them,
   you should still have a viable MVP (Minimum Viable Product) that delivers value.
   
-  Per Project2 Constitution v1.1.0 (TDD principle):
+  Per Project2 Constitution v1.2.0 (TDD principle):
   - Tests MUST be written FIRST before implementation
   - Each story test should start in FAILING state
   - Tests are the specification contract for implementation

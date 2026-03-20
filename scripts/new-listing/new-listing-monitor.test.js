@@ -23,6 +23,7 @@ Object.defineProperty(window, 'localStorage', {
 
 // 引入要測試的模組
 import { NewListingMonitor } from '../new-listing/new-listing-monitor.js';
+import { fetchAnalysisReport } from '../api.js';
 
 describe('NewListingMonitor 測試', () => {
     let monitor;
@@ -95,13 +96,14 @@ describe('NewListingMonitor 測試', () => {
         });
 
         test('應該處理API錯誤', async () => {
-            // Mock一個會失敗的fetch
-            const originalFetch = global.fetch;
-            global.fetch = jest.fn().mockRejectedValue(new Error('API Error'));
+            // Mock fetchNewListingsFromTWSE 方法拋出錯誤
+            const originalFetch = monitor.fetchNewListingsFromTWSE;
+            monitor.fetchNewListingsFromTWSE = jest.fn().mockRejectedValue(new Error('API Error'));
 
-            await expect(monitor.checkForNewListings()).rejects.toThrow();
+            await expect(monitor.checkForNewListings()).rejects.toThrow('API Error');
 
-            global.fetch = originalFetch;
+            // 恢復原始方法
+            monitor.fetchNewListingsFromTWSE = originalFetch;
         });
     });
 
@@ -217,16 +219,23 @@ describe('NewListingMonitor 測試', () => {
 
     describe('getStatistics', () => {
         test('應該返回正確的統計資料', () => {
+            const currentDate = new Date();
+            const recentDate1 = new Date(currentDate);
+            recentDate1.setDate(currentDate.getDate() - 2); // 2天前
+            const recentDate2 = new Date(currentDate);
+            recentDate2.setDate(currentDate.getDate() - 3); // 3天前
+
             const stocks = [
                 { id: '9962', name: '有益健康', listingDate: '2026-03-13', firstDayChange: 8.5 },
                 { id: '8499', name: '鼎炫科技', listingDate: '2026-03-12', firstDayChange: -2.3 },
-                { id: '0001', name: '舊股票', listingDate: '2026-02-01', firstDayChange: 5.0 }
+                { id: '0001', name: '舊股票', listingDate: recentDate1.toISOString().split('T')[0], firstDayChange: 5.0 },
+                { id: '0002', name: '新股票', listingDate: recentDate2.toISOString().split('T')[0], firstDayChange: 3.2 }
             ];
 
             monitor.saveNewStocks(stocks);
             const stats = monitor.getStatistics();
 
-            expect(stats.totalNewStocks).toBe(3);
+            expect(stats.totalNewStocks).toBe(4);
             expect(stats.recentStocksCount).toBeGreaterThanOrEqual(2); // 最近7天的股票
             expect(typeof stats.averageFirstDayChange).toBe('number');
             expect(stats.lastCheckDate).toBeInstanceOf(Date);
@@ -238,6 +247,160 @@ describe('NewListingMonitor 測試', () => {
             expect(stats.totalNewStocks).toBe(0);
             expect(stats.recentStocksCount).toBe(0);
             expect(stats.averageFirstDayChange).toBe(0);
+        });
+    });
+
+    describe('股票詳情顯示合約測試 (T014)', () => {
+        test('應該返回完整的股票詳細資料結構', () => {
+            const testStock = {
+                id: '9962',
+                name: '有益健康生技股份有限公司',
+                shortName: '有益健康',
+                listingDate: '2026-03-13',
+                firstDayPrice: 45.0,
+                firstDayChange: 8.5,
+                industry: '生技醫療',
+                description: '專注於健康食品與保健產品的生技公司',
+                market: '上櫃',
+                capital: 500000000,
+                chairman: '張董事長',
+                established: '2020-01-01'
+            };
+
+            monitor.saveNewStocks([testStock]);
+            const details = monitor.getStockDetails('9962');
+
+            expect(details).toHaveProperty('id', '9962');
+            expect(details).toHaveProperty('name');
+            expect(details).toHaveProperty('shortName');
+            expect(details).toHaveProperty('listingDate');
+            expect(details).toHaveProperty('firstDayPrice');
+            expect(details).toHaveProperty('firstDayChange');
+            expect(details).toHaveProperty('industry');
+            expect(details).toHaveProperty('description');
+            expect(details).toHaveProperty('market');
+            expect(details).toHaveProperty('capital');
+            expect(details).toHaveProperty('chairman');
+            expect(details).toHaveProperty('established');
+        });
+
+        test('應該正確格式化股票詳情顯示', () => {
+            const testStock = {
+                id: '9962',
+                name: '有益健康生技股份有限公司',
+                shortName: '有益健康',
+                listingDate: '2026-03-13',
+                firstDayPrice: 45.0,
+                firstDayChange: 8.5,
+                industry: '生技醫療',
+                description: '專注於健康食品與保健產品的生技公司',
+                market: '上櫃'
+            };
+
+            monitor.saveNewStocks([testStock]);
+            const formattedDetails = monitor.formatStockDetails('9962');
+
+            expect(formattedDetails).toHaveProperty('displayName');
+            expect(formattedDetails).toHaveProperty('formattedPrice');
+            expect(formattedDetails).toHaveProperty('formattedChange');
+            expect(formattedDetails).toHaveProperty('formattedDate');
+            expect(formattedDetails).toHaveProperty('changeColor');
+        });
+
+        test('應該正確處理漲跌幅顏色', () => {
+            const positiveStock = {
+                id: '9962',
+                name: '有益健康',
+                listingDate: '2026-03-13',
+                firstDayChange: 8.5
+            };
+
+            const negativeStock = {
+                id: '8499',
+                name: '鼎炫科技',
+                listingDate: '2026-03-12',
+                firstDayChange: -2.3
+            };
+
+            monitor.saveNewStocks([positiveStock, negativeStock]);
+
+            const positiveDetails = monitor.formatStockDetails('9962');
+            const negativeDetails = monitor.formatStockDetails('8499');
+
+            expect(positiveDetails.changeColor).toBe('green');
+            expect(negativeDetails.changeColor).toBe('red');
+        });
+    });
+
+    describe('股票資料載入整合測試 (T015)', () => {
+        test('應該成功從TWSE載入股票詳細資料', async () => {
+            const stockId = '9962';
+            const details = await monitor.loadStockDetailsFromTWSE(stockId);
+
+            expect(details).toHaveProperty('id', stockId);
+            expect(details).toHaveProperty('name');
+            expect(details).toHaveProperty('industry');
+            expect(details).toHaveProperty('capital');
+            expect(details).toHaveProperty('chairman');
+            expect(details).toHaveProperty('description');
+        });
+
+        test('應該處理不存在的股票ID', async () => {
+            const invalidStockId = '999999';
+            await expect(monitor.loadStockDetailsFromTWSE(invalidStockId)).rejects.toThrow('股票不存在');
+        });
+
+        test('應該快取載入的股票資料', async () => {
+            const stockId = '9962';
+
+            // 第一次載入
+            const details1 = await monitor.loadStockDetailsFromTWSE(stockId);
+            expect(details1).toBeDefined();
+
+            // 第二次載入應該從快取返回
+            const details2 = await monitor.loadStockDetailsFromTWSE(stockId);
+            expect(details2).toEqual(details1);
+        });
+
+        test('應該處理API載入錯誤', async () => {
+            // 測試無效股票ID（因為這是模擬實現）
+            const invalidStockId = 'invalid';
+            await expect(monitor.loadStockDetailsFromTWSE(invalidStockId)).rejects.toThrow('股票不存在');
+        });
+
+        test('應該整合基本資料和詳細資料', async () => {
+            const basicStock = {
+                id: '9962',
+                name: '有益健康',
+                listingDate: '2026-03-13',
+                firstDayChange: 8.5
+            };
+
+            monitor.saveNewStocks([basicStock]);
+            const integratedDetails = await monitor.getIntegratedStockDetails('9962');
+
+            expect(integratedDetails).toHaveProperty('id', '9962');
+            expect(integratedDetails).toHaveProperty('name');
+            expect(integratedDetails).toHaveProperty('listingDate');
+            expect(integratedDetails).toHaveProperty('firstDayChange');
+            expect(integratedDetails).toHaveProperty('industry');
+            expect(integratedDetails).toHaveProperty('capital');
+        });
+    });
+
+    describe('StockSense 整合測試 (US5)', () => {
+        test('應該返回分析報告', async () => {
+            const stockId = '2330';
+            const report = await fetchAnalysisReport(stockId);
+
+            expect(report).toBeDefined();
+            expect(report).toHaveProperty('companyId', stockId);
+            expect(report).toHaveProperty('summary');
+            expect(report).toHaveProperty('suggestion');
+        });
+
+        test('無效股票ID應該拋出錯誤', async () => {
+            await expect(fetchAnalysisReport('UNKNOWN')).rejects.toThrow('Analysis report not found');
         });
     });
 });

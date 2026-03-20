@@ -17,6 +17,39 @@
                 <input type="text" id="search-input" placeholder="輸入公司名稱或股票代碼...">
                 <button id="search-button">查詢</button>
             </section>
+
+            <!-- 新上市股票通知區域 -->
+            <section id="new-listing-section">
+                <div class="section-header">
+                    <h2>🆕 新上市股票通知</h2>
+                    <div class="subscription-controls">
+                        <label>
+                            <input type="checkbox" id="new-listing-subscription">
+                            訂閱新上市股票推播
+                        </label>
+                        <label>
+                            <input type="checkbox" id="new-listing-email-subscription">
+                            訂閱每日郵件摘要
+                        </label>
+                        <button id="check-new-listings">檢查新股票</button>
+                    </div>
+                </div>
+                <div id="new-listing-stats">
+                    <!-- 統計資訊將動態插入 -->
+                </div>
+                <div id="new-listing-list">
+                    <!-- 新上市股票列表將動態插入 -->
+                </div>
+                <div id="stock-details-modal" class="modal" style="display: none;">
+                    <div class="modal-content">
+                        <span class="close-button">&times;</span>
+                        <div id="stock-details-content">
+                            <!-- 股票詳情將動態插入 -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <section id="results-section">
                 <div id="company-card-container"></div>
                 <div id="chart-container">

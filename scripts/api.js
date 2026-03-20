@@ -122,3 +122,99 @@ async function fetchAnalysisReport(companyId) {
         throw new Error('Analysis report not found');
     }
 }
+
+export { fetchCompanyData, fetchFinancialData, fetchAnalysisReport };
+
+// ===== TWSE API 整合 =====
+
+/**
+ * 從台灣證交所獲取新上市股票
+ * @returns {Promise<Array>} 新上市股票陣列
+ */
+export async function fetchNewListingsFromTWSE() {
+    // 模擬網路延遲
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    // 模擬API回應 - 在實際實現中，這會是真實的API呼叫
+    const mockNewStocks = [
+        {
+            id: '9962',
+            name: '有益健康生技股份有限公司',
+            shortName: '有益健康',
+            listingDate: '2026-03-13',
+            firstDayPrice: 45.0,
+            firstDayChange: 8.5,
+            industry: '生技醫療',
+            description: '專注於健康食品與保健產品的生技公司',
+            market: '上櫃'
+        },
+        {
+            id: '8499',
+            name: '鼎炫科技股份有限公司',
+            shortName: '鼎炫',
+            listingDate: '2026-03-12',
+            firstDayPrice: 68.0,
+            firstDayChange: -2.3,
+            industry: '電子零組件',
+            description: '專業的電子零組件設計與製造公司',
+            market: '上櫃'
+        }
+    ];
+
+    // 過濾出最近7天的新股票（模擬）
+    const sevenDaysAgo = new Date();
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+    sevenDaysAgo.setHours(0, 0, 0, 0);
+
+    return mockNewStocks.filter(stock => {
+        const stockDate = new Date(stock.listingDate);
+        stockDate.setHours(0, 0, 0, 0);
+        return stockDate >= sevenDaysAgo;
+    });
+}
+
+/**
+ * 從台灣證交所載入股票詳細資料
+ * @param {string} stockId - 股票代碼
+ * @returns {Promise<Object>} 股票詳細資料
+ */
+export async function loadStockDetailsFromTWSE(stockId) {
+    // 模擬網路延遲
+    await new Promise(resolve => setTimeout(resolve, 500));
+
+    // 模擬詳細資料庫
+    const mockDetailsDB = {
+        '9962': {
+            id: '9962',
+            name: '有益健康生技股份有限公司',
+            shortName: '有益健康',
+            industry: '生技醫療',
+            capital: 500000000,
+            chairman: '張董事長',
+            established: '2020-01-01',
+            description: '專注於健康食品與保健產品的生技公司，擁有完整的保健品生產線和研發團隊。',
+            address: '台北市中山區',
+            website: 'https://www.beneficial-health.com',
+            employees: 150
+        },
+        '8499': {
+            id: '8499',
+            name: '鼎炫科技股份有限公司',
+            shortName: '鼎炫',
+            industry: '電子零組件',
+            capital: 800000000,
+            chairman: '李董事長',
+            established: '2018-06-15',
+            description: '專業的電子零組件設計與製造公司，專注於高頻高速連接器和電源管理晶片。',
+            address: '新竹科學園區',
+            website: 'https://www.dingxuan-tech.com',
+            employees: 300
+        }
+    };
+
+    if (!mockDetailsDB[stockId]) {
+        throw new Error('股票不存在');
+    }
+
+    return mockDetailsDB[stockId];
+}
